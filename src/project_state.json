@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Project is moving to production deployment (make Version 41 live).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-perform-a-deployment-only-release-of-the-current-version-41-build-to-the-live-internet-computer-network-using-the-existing-deployment-workflow-no-feature-behavior-changes",
+      "title": "Perform a deployment-only release of the current Version 41 build to the live Internet Computer network using the existing deployment workflow (no feature/behavior changes).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-deployment-completes-capture-and-provide-the-live-url-and-the-frontend-canister-id-produced-by-the-deployment-output",
+      "title": "After deployment completes, capture and provide the live URL and the frontend canister ID produced by the deployment output.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-run-a-post-deployment-smoke-test-on-the-live-url-covering-critical-flows-load-the-app-sign-in-with-internet-identity-and-verify-the-teacher-admin-dashboards-render-without-runtime-errors",
+      "title": "Run a post-deployment smoke test on the live URL covering critical flows: load the app, sign in with Internet Identity, and verify the Teacher/Admin dashboards render without runtime errors.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [],
+  "projectName": "Deploy Version 41 to Live (IC mainnet)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,2 +1,3 @@
-# deploy-version-41-to-live-ic-mainnet
-Exported from Caffeine project: Deploy Version 41 to Live (IC mainnet)
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

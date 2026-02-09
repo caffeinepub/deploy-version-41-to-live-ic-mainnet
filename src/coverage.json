@@ -1,0 +1,67 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T11:07:29.106Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Perform a deployment-only release of the current Version 41 build to the live Internet Computer network using the existing deployment workflow (no feature/behavior changes).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/DEPLOYMENT.md"
+        ],
+        "matchedFiles": [
+          "frontend/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "After deployment completes, capture and provide the live URL and the frontend canister ID produced by the deployment output.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/scripts/deploy-live.sh",
+          "frontend/scripts/capture-live-deploy-info.sh",
+          "frontend/DEPLOYMENT.md"
+        ],
+        "matchedFiles": [
+          "frontend/scripts/capture-live-deploy-info.sh",
+          "frontend/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Run a post-deployment smoke test on the live URL covering critical flows: load the app, sign in with Internet Identity, and verify the Teacher/Admin dashboards render without runtime errors.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/SMOKE_TEST_LIVE.md",
+          "frontend/DEPLOYMENT.md"
+        ],
+        "matchedFiles": [
+          "frontend/SMOKE_TEST_LIVE.md",
+          "frontend/DEPLOYMENT.md"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/DEPLOYMENT.md",
+    "frontend/SMOKE_TEST_LIVE.md",
+    "frontend/scripts/capture-live-deploy-info.sh",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

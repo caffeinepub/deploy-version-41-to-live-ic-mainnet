@@ -1,0 +1,69 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Version 41 Live Deployment (IC mainnet) — Frontend Release-Only Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Document and follow the existing frontend live deployment workflow to release Version 41 to IC mainnet with no feature/behavior changes.",
+      "acceptanceCriteria": [
+        "Deployment uses the repository’s existing live deployment process (e.g., the documented workflow and/or `frontend/scripts/deploy-live.sh`).",
+        "Deployment targets the IC mainnet (`--network ic`).",
+        "No intentional feature or behavior changes are introduced as part of this release."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/DEPLOYMENT.md",
+          "operation": "modify",
+          "description": "Update the deployment documentation to explicitly reference the existing `frontend/scripts/deploy-live.sh` workflow, call out that it targets IC mainnet (`--network ic`), and reinforce the release-only constraint (no feature/behavior changes) for the Version 41 live release."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Ensure the live URL and frontend canister ID for `--network ic` are captured from deployment output and easy to share after deployment.",
+      "acceptanceCriteria": [
+        "A live URL in the format `https://<CANISTER_ID>.ic0.app` is produced and shared.",
+        "The `frontend` canister ID on `--network ic` is captured and shared."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/scripts/deploy-live.sh",
+          "operation": "modify",
+          "description": "Adjust the script’s post-deploy output to make the `frontend` canister ID (on `--network ic`) and derived live URL more explicitly copy/paste-friendly, and (optionally) persist the final values to a simple text file under `frontend/` for easy retrieval—without changing any app features or runtime behavior."
+        },
+        {
+          "path": "frontend/scripts/capture-live-deploy-info.sh",
+          "operation": "create",
+          "description": "Create a small helper script that reads the deployed `frontend` canister ID on `--network ic` and prints the canister ID plus the live URL (`https://<CANISTER_ID>.ic0.app`) to standard output for sharing after deployment."
+        },
+        {
+          "path": "frontend/DEPLOYMENT.md",
+          "operation": "modify",
+          "description": "Add a brief section describing how to capture/share the live URL and `frontend` canister ID after deployment (e.g., via `frontend/scripts/deploy-live.sh` output or the helper capture script)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Provide a post-deployment smoke test checklist for the live URL covering app load, Internet Identity sign-in, and Teacher/Admin dashboard rendering without runtime errors.",
+      "acceptanceCriteria": [
+        "App loads successfully on the live URL with no blank screen.",
+        "Internet Identity login completes and the authenticated experience renders.",
+        "Teacher Dashboard and Admin Dashboard routes render without uncaught console errors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/SMOKE_TEST_LIVE.md",
+          "operation": "create",
+          "description": "Create a manual smoke test checklist for the live deployment that covers: loading the live URL, logging in with Internet Identity, and confirming Teacher Dashboard and Admin Dashboard views render without uncaught runtime/console errors."
+        },
+        {
+          "path": "frontend/DEPLOYMENT.md",
+          "operation": "modify",
+          "description": "Link the new live smoke test checklist and note it should be run immediately after the mainnet deployment completes."
+        }
+      ]
+    }
+  ]
+}

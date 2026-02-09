@@ -1,0 +1,86 @@
+{
+  "kind": "build_request",
+  "title": "Deploy Version 41 to Live (IC mainnet)",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Perform a deployment-only release of the current Version 41 build to the live Internet Computer network using the existing deployment workflow (no feature/behavior changes).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Version 41 jadikan live"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Deployment uses the repository’s existing live deployment process (e.g., the documented workflow and/or `frontend/scripts/deploy-live.sh`).",
+        "Deployment targets the IC mainnet (`--network ic`).",
+        "No intentional feature or behavior changes are introduced as part of this release."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "After deployment completes, capture and provide the live URL and the frontend canister ID produced by the deployment output.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Version 41 jadikan live"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A live URL in the format `https://<CANISTER_ID>.ic0.app` is produced and shared.",
+        "The `frontend` canister ID on `--network ic` is captured and shared."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Run a post-deployment smoke test on the live URL covering critical flows: load the app, sign in with Internet Identity, and verify the Teacher/Admin dashboards render without runtime errors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Version 41 jadikan live"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App loads successfully on the live URL with no blank screen.",
+        "Internet Identity login completes and the authenticated experience renders.",
+        "Teacher Dashboard and Admin Dashboard routes render without uncaught console errors."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify the immutable frontend paths listed in SYSTEM_CONTEXT.",
+    "Deployment is release-only: do not add or change features, UI behavior, or backend logic as part of making Version 41 live.",
+    "Respect the single-actor backend architecture; no new canisters/services."
+  ],
+  "nonGoals": [
+    "Implementing or further fixing participant list refresh/sync behavior (unless it is required solely to unblock deployment).",
+    "Backend schema migrations or data model changes.",
+    "New visual redesign, new pages, or new features."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for any user-facing text in build requests."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

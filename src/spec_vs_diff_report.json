@@ -1,0 +1,66 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T11:07:29.103Z",
+  "summary": "The diff adds helper documentation/scripts for deployment info capture and a smoke test checklist, but it does not provide evidence of an actual mainnet deployment or the requested post-deploy outputs/tests. Additionally, it includes multiple apparent product/logic changes (backend and frontend) that violate the “deployment-only/no behavior changes” constraint.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Perform a deployment-only release of the current Version 41 build to the live Internet Computer network using the existing deployment workflow (no feature/behavior changes).",
+      "reason": "The diff contains no evidence that a live deployment was performed using the existing workflow (e.g., running `frontend/scripts/deploy-live.sh` against `--network ic`). Also, the codebase shows feature/logic changes (backend/main.mo and multiple frontend behavior changes summarized) which contradict the deployment-only requirement.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend-file-summaries.txt",
+        "frontend/DEPLOYMENT.md"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "After deployment completes, capture and provide the live URL and the frontend canister ID produced by the deployment output.",
+      "reason": "A helper script to retrieve the canister ID and construct the URL was added, but the diff does not include the actual captured `https://<CANISTER_ID>.ic0.app` URL or a specific mainnet frontend canister ID as required deliverables.",
+      "evidence": [
+        "frontend/scripts/capture-live-deploy-info.sh"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Run a post-deployment smoke test on the live URL covering critical flows: load the app, sign in with Internet Identity, and verify the Teacher/Admin dashboards render without runtime errors.",
+      "reason": "A smoke test checklist document was added, but there is no evidence in the diff that the smoke test was actually executed on a live URL (no recorded results, no live URL, no mention of successful II login / dashboard render on mainnet).",
+      "evidence": [
+        "frontend/SMOKE_TEST_LIVE.md"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend domain/type changes including a new AthleteCategory type/module and related logic (appears to add/alter application behavior rather than deploy-only).",
+      "reason": "BuildRequest explicitly constrains this to a deployment-only release with no backend logic changes; backend/main.mo was modified with new types/logic.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Frontend behavior/features changes including public dashboard routing for share token URLs without authentication, new/changed admin/teacher dashboard tabs/sections (e.g., new \"Semakan\" tab), query invalidation changes, document download endpoint usage, and multiple UI/flow updates described in summaries.",
+      "reason": "BuildRequest forbids feature/UI/behavior changes as part of going live; the diff summary indicates numerous frontend feature/behavior modifications beyond deployment mechanics.",
+      "evidence": [
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "description": "Addition of project_state.json tracking AR-1/AR-2/AR-3.",
+      "reason": "Not requested by the BuildRequest requirements/AC; appears to be auxiliary project tracking metadata.",
+      "evidence": [
+        "project_state.json"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/DEPLOYMENT.md",
+    "frontend/SMOKE_TEST_LIVE.md",
+    "frontend/scripts/capture-live-deploy-info.sh",
+    "project_state.json"
+  ]
+}

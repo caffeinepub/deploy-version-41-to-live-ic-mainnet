@@ -1,0 +1,67 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-perform-a-deployment-only-release-of-the-current-version-41-build-to-the-live-internet-computer-network-using-the-existing-deployment-workflow-no-feature-behavior-changes",
+      "featureTitle": "Perform a deployment-only release of the current Version 41 build to the live Internet Computer network using the existing deployment workflow (no feature/behavior changes).",
+      "files": [
+        "frontend/DEPLOYMENT.md"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-after-deployment-completes-capture-and-provide-the-live-url-and-the-frontend-canister-id-produced-by-the-deployment-output",
+      "featureTitle": "After deployment completes, capture and provide the live URL and the frontend canister ID produced by the deployment output.",
+      "files": [
+        "frontend/DEPLOYMENT.md",
+        "frontend/scripts/capture-live-deploy-info.sh"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-run-a-post-deployment-smoke-test-on-the-live-url-covering-critical-flows-load-the-app-sign-in-with-internet-identity-and-verify-the-teacher-admin-dashboards-render-without-runtime-errors",
+      "featureTitle": "Run a post-deployment smoke test on the live URL covering critical flows: load the app, sign in with Internet Identity, and verify the Teacher/Admin dashboards render without runtime errors.",
+      "files": [
+        "frontend/DEPLOYMENT.md",
+        "frontend/SMOKE_TEST_LIVE.md"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
